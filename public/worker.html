@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worker profile - Labour Link</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(0%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(45%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(90%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(135%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(180%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(225%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(270%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(315%2016%2016)%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23005F6B%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="wrap page" tabindex="-1">
+    <p><a class="text-link" href="search.html">Back to search</a></p>
+
+    <div id="worker-state">
+      <p class="state">Loading...</p>
+    </div>
+
+    <div class="profile" id="worker-profile" hidden>
+      <div class="profile-side">
+        <div id="worker-pass"></div>
+        <div class="profile-actions" id="worker-actions"></div>
+      </div>
+
+      <div class="profile-main">
+        <section aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <p class="pre" id="worker-bio"></p>
+          <dl class="facts" id="worker-facts"></dl>
+        </section>
+        <section aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <ul class="chips" id="worker-skills"></ul>
+        </section>
+        <section aria-labelledby="hours-title">
+          <h2 id="hours-title">Working days</h2>
+          <ul class="hours" id="worker-hours"></ul>
+        </section>
+        <section aria-labelledby="reviews-title">
+          <h2 id="reviews-title">Reviews</h2>
+          <div id="worker-reviews"></div>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="booking-dialog" aria-labelledby="booking-title">
+      <form id="booking-form">
+        <h2 id="booking-title">Book a job</h2>
+        <p class="notice" id="booking-days"></p>
+
+        <div class="field">
+          <label for="job-title">Job title</label>
+          <input id="job-title" name="title" maxlength="100" placeholder="e.g. Fix kitchen wiring" required>
+        </div>
+        <div class="field">
+          <label for="job-details">What needs doing?</label>
+          <textarea id="job-details" name="details" rows="3" maxlength="1000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="job-address">Address</label>
+          <input id="job-address" name="address" maxlength="200" autocomplete="street-address" required>
+        </div>
+        <div class="two-columns">
+          <div class="field">
+            <label for="job-date">Date</label>
+            <input id="job-date" name="job_date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="job-time">Time</label>
+            <input id="job-time" name="job_time" type="time" required>
+          </div>
+        </div>
+        <p class="warning" id="booking-hint" role="status" hidden></p>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" class="btn" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Send request</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Labour Link. Find and book skilled workers in Pakistan.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/worker.js"></script>
+</body>
+</html>

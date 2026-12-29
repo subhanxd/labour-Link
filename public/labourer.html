@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My dashboard - Labour Link</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(0%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(45%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(90%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(135%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(180%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(225%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(270%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(315%2016%2016)%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23005F6B%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="wrap page" tabindex="-1">
+    <h1>My dashboard</h1>
+
+    <div class="dashboard">
+      <nav class="tabs" aria-label="Dashboard sections">
+        <a href="#jobs">Jobs</a>
+        <a href="#profile">Profile</a>
+        <a href="#availability">Availability</a>
+        <a href="#verification">Verification</a>
+        <a href="#account">Account</a>
+      </nav>
+
+      <div class="panels">
+        <section id="tab-jobs" aria-labelledby="jobs-title" hidden>
+          <h2 id="jobs-title">Jobs</h2>
+          <div class="stack" id="job-list"></div>
+        </section>
+
+        <section id="tab-profile" aria-labelledby="profile-title" hidden>
+          <div class="section-head form-card">
+            <h2 id="profile-title">My profile</h2>
+            <a class="text-link" id="public-link" href="search.html">View my public profile</a>
+          </div>
+          <div id="profile-state"></div>
+          <form class="card form-card" id="profile-form" hidden>
+            <div class="two-columns">
+              <div class="field">
+                <label for="profile-service">Trade</label>
+                <select id="profile-service" name="service_id" required></select>
+              </div>
+              <div class="field">
+                <label for="profile-city">City</label>
+                <select id="profile-city" name="city" required></select>
+              </div>
+              <div class="field">
+                <label for="profile-experience">Years of experience</label>
+                <input id="profile-experience" name="experience_years" type="number" min="0" max="60" step="1" required>
+              </div>
+              <div class="field">
+                <label for="profile-rate">Daily rate (Rs)</label>
+                <input id="profile-rate" name="daily_rate" type="number" min="0" step="1" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="profile-skills">Skills</label>
+              <input id="profile-skills" name="skills" maxlength="300" aria-describedby="skills-hint">
+              <p class="hint" id="skills-hint">Separate each skill with a comma, for example: Wiring, Fan repair</p>
+            </div>
+            <div class="field">
+              <label for="profile-bio">About you</label>
+              <textarea id="profile-bio" name="bio" rows="5" maxlength="1000"></textarea>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Save profile</button>
+          </form>
+        </section>
+
+        <section id="tab-availability" aria-labelledby="availability-title" hidden>
+          <h2 id="availability-title">Availability</h2>
+          <div id="availability-state"></div>
+          <form class="card form-card" id="availability-form" hidden>
+            <label class="check"><input type="checkbox" name="is_available"> I am taking new bookings</label>
+            <p class="hint">Tick the days you work and set your hours.</p>
+            <div id="day-rows"></div>
+            <p class="form-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save availability</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="tab-verification" aria-labelledby="verification-title" hidden>
+          <h2 id="verification-title">Verification</h2>
+          <div class="stack form-card" id="verification-info"></div>
+          <form class="card form-card" id="verification-form" hidden>
+            <h3>Send a document</h3>
+            <div class="field">
+              <label for="document-type">Document type</label>
+              <select id="document-type" name="document_type" required>
+                <option>CNIC</option>
+                <option>Trade certificate</option>
+                <option>Experience letter</option>
+                <option>Police character certificate</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="document-file">File (PDF, JPG or PNG, up to 3 MB)</label>
+              <input id="document-file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Send for checking</button>
+          </form>
+        </section>
+
+        <section id="tab-account" aria-labelledby="account-title" hidden>
+          <h2 id="account-title">Account</h2>
+          <form class="card form-card" id="account-form">
+            <div class="field">
+              <label for="account-name">Full name</label>
+              <input id="account-name" name="full_name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="account-email">Email</label>
+              <input id="account-email" name="email" type="email" readonly>
+            </div>
+            <div class="field">
+              <label for="account-phone">Phone number</label>
+              <input id="account-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="quote-dialog" aria-labelledby="quote-title">
+      <form id="quote-form">
+        <h2 id="quote-title">Send a quote</h2>
+        <p class="muted" id="quote-about"></p>
+        <div class="field">
+          <label for="quote-amount">Price (Rs)</label>
+          <input id="quote-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="quote-note">Note (optional)</label>
+          <textarea id="quote-note" name="note" rows="3" maxlength="500"></textarea>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" class="btn" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Send quote</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Labour Link. Find and book skilled workers in Pakistan.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/labourer.js"></script>
+</body>
+</html>

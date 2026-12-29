@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up - Labour Link</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(0%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(45%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(90%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(135%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(180%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(225%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(270%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(315%2016%2016)%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23005F6B%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="wrap page narrow" tabindex="-1">
+    <div class="card">
+      <h1>Create an account</h1>
+
+      <form id="register-form">
+        <fieldset class="choice">
+          <legend>I want to</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="role" value="customer" checked> Hire a worker</label>
+            <label><input type="radio" name="role" value="labourer"> Work as a labourer</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="register-name">Full name</label>
+          <input id="register-name" name="full_name" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="register-email">Email</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="register-phone">Phone number</label>
+          <input id="register-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="03001234567" required>
+        </div>
+        <div class="field">
+          <label for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" required>
+          <p class="hint" id="password-hint">At least 8 characters.</p>
+        </div>
+
+        <div id="labourer-fields" hidden>
+          <div class="field">
+            <label for="register-service">Your trade</label>
+            <select id="register-service" name="service_id">
+              <option value="">Choose a service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="register-city">Your city</label>
+            <select id="register-city" name="city">
+              <option value="">Choose a city</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+
+      <p>Already have an account? <a class="text-link" id="login-link" href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Labour Link. Find and book skilled workers in Pakistan.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

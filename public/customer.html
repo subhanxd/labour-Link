@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookings - Labour Link</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(0%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(45%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(90%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(135%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(180%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(225%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23D91C5C%22%20transform%3D%22rotate(270%2016%2016)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.5%22%20rx%3D%224%22%20ry%3D%226.5%22%20fill%3D%22%23FFC51F%22%20transform%3D%22rotate(315%2016%2016)%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23005F6B%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="wrap page" tabindex="-1">
+    <h1>My dashboard</h1>
+
+    <div class="dashboard">
+      <nav class="tabs" aria-label="Dashboard sections">
+        <a href="#bookings">Bookings</a>
+        <a href="#complaints">Complaints</a>
+        <a href="#account">Account</a>
+      </nav>
+
+      <div class="panels">
+        <section id="tab-bookings" aria-labelledby="bookings-title" hidden>
+          <h2 id="bookings-title">Bookings</h2>
+          <div class="stack" id="booking-list"></div>
+        </section>
+
+        <section id="tab-complaints" aria-labelledby="complaints-title" hidden>
+          <h2 id="complaints-title">Complaints</h2>
+          <div class="stack" id="complaint-list"></div>
+        </section>
+
+        <section id="tab-account" aria-labelledby="account-title" hidden>
+          <h2 id="account-title">Account</h2>
+          <form class="card form-card" id="account-form">
+            <div class="field">
+              <label for="account-name">Full name</label>
+              <input id="account-name" name="full_name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="account-email">Email</label>
+              <input id="account-email" name="email" type="email" readonly>
+            </div>
+            <div class="field">
+              <label for="account-phone">Phone number</label>
+              <input id="account-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="review-dialog" aria-labelledby="review-title">
+      <form id="review-form">
+        <h2 id="review-title">Leave a review</h2>
+        <p class="muted" id="review-about"></p>
+        <fieldset class="star-input">
+          <legend>Rating</legend>
+          <div id="star-options"></div>
+        </fieldset>
+        <div class="field">
+          <label for="review-comment">Comment (optional)</label>
+          <textarea id="review-comment" name="comment" rows="4" maxlength="1000"></textarea>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" class="btn" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Send review</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="complaint-dialog" aria-labelledby="complaint-title">
+      <form id="complaint-form">
+        <h2 id="complaint-title">Make a complaint</h2>
+        <p class="muted" id="complaint-about"></p>
+        <div class="field">
+          <label for="complaint-subject">Subject</label>
+          <input id="complaint-subject" name="subject" maxlength="150" required>
+        </div>
+        <div class="field">
+          <label for="complaint-details">What happened?</label>
+          <textarea id="complaint-details" name="details" rows="5" maxlength="2000" required></textarea>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" class="btn" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Send complaint</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Labour Link. Find and book skilled workers in Pakistan.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>
