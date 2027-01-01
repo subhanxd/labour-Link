@@ -1,17 +1,1 @@
-LABOUR LINK - DEMO LOGINS
 
-Customer:  customer@labourlink.test
-Labourer:  labourer@labourlink.test
-Admin:     admin@labourlink.test
-
-Password for all three:  Labour123!
-
-HOW TO OPEN THE SITE
-1. Install Node.js (version 22.2 or newer) from https://nodejs.org
-2. Unzip the project and open a terminal in the labour-link folder
-3. Run:  npm install
-4. Run:  npm start
-5. Open http://localhost:3000 and click Log in
-
-To see the database, log in as admin and open the Database tab.
-These logins are for the copy on your own computer. They do not work on an online version.
